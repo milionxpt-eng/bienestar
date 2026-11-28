@@ -1,0 +1,101 @@
+/* Bienestar+ · Documentos legales — misma identidad visual */
+:root {
+  --cream: #f6f4ec;
+  --parchment: #efece1;
+  --sand: #e2ddcd;
+  --ink: #16241d;
+  --ink-soft: #46564d;
+  --leaf-100: #e2eee6;
+  --leaf-600: #14694a;
+  --leaf-700: #0f5439;
+  --pine-800: #062e20;
+  --pine-900: #04241a;
+  --mint: #7ee0b8;
+  --gold-400: #e4b54a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-color: var(--leaf-600) var(--parchment); scrollbar-width: thin; scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb { background: var(--leaf-600); border-radius: 99px; border: 2px solid var(--parchment); }
+::-webkit-scrollbar-thumb:hover { background: var(--leaf-700); }
+body {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+::selection { background: var(--leaf-600); color: #fff; }
+
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(246, 244, 236, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sand);
+}
+.bar {
+  max-width: 780px; margin: 0 auto; padding: 0 20px;
+  height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .mark {
+  width: 36px; height: 36px; border-radius: 12px; background: var(--leaf-600);
+  display: grid; place-items: center; color: #fff;
+}
+.brand .name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--pine-800); }
+.brand .name em { font-style: normal; color: var(--leaf-600); }
+.back {
+  font-size: 12px; font-weight: 800; color: var(--leaf-700); text-decoration: none;
+  border: 1.5px solid var(--sand); background: #fff; border-radius: 99px; padding: 8px 16px;
+  transition: border-color .15s ease;
+}
+.back:hover { border-color: var(--leaf-600); }
+
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--leaf-700);
+}
+.kicker::before { content: ""; width: 26px; height: 1px; background: var(--leaf-600); }
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 900; letter-spacing: -0.02em; color: var(--pine-800);
+  margin: 10px 0 6px; line-height: 1.08;
+}
+.updated { font-size: 11px; font-weight: 700; color: rgba(22,36,29,.45); margin-bottom: 28px; }
+article { background: #fff; border: 1px solid var(--sand); border-radius: 22px; padding: 28px clamp(20px, 4vw, 36px); box-shadow: 0 10px 30px -12px rgba(6,46,32,.14); }
+article h2 {
+  font-size: 16px; font-weight: 800; color: var(--pine-800);
+  margin: 26px 0 8px; padding-top: 20px; border-top: 1px solid var(--sand);
+}
+article h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+article p, article li { font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
+article p + p { margin-top: 10px; }
+article ul, article ol { margin: 10px 0 0 20px; display: grid; gap: 6px; }
+article strong { color: var(--pine-800); }
+article a { color: var(--leaf-700); font-weight: 800; }
+
+.cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--leaf-600); color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 800; border-radius: 99px; padding: 13px 24px;
+  box-shadow: 0 14px 30px -12px rgba(6,46,32,.4);
+  transition: background .15s ease, transform .15s ease;
+}
+.btn:hover { background: var(--leaf-700); transform: translateY(-1px); }
+.btn.ghost { background: #fff; color: var(--pine-800); border: 1.5px solid var(--sand); box-shadow: none; }
+.btn.ghost:hover { border-color: var(--leaf-600); color: var(--leaf-700); }
+
+footer { border-top: 1px solid var(--sand); }
+.foot {
+  max-width: 780px; margin: 0 auto; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between;
+  font-size: 10.5px; font-weight: 700; color: rgba(22,36,29,.45);
+}
+.foot nav { display: flex; flex-wrap: wrap; gap: 14px; }
+.foot a { color: var(--leaf-700); text-decoration: none; font-weight: 800; }
+.foot a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--leaf-600); outline-offset: 2px; border-radius: 4px; }

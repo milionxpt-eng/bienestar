@@ -1,0 +1,28 @@
+BIENESTAR+ — VERSIÓN HTML, CSS Y JAVASCRIPT
+
+Para abrir la tienda:
+1. Extrae la carpeta completa.
+2. Haz doble clic en index.html o en ABRIR_BIENESTAR.bat.
+3. Se abrirá en Google Chrome. No necesitas Node.js, React ni instalar dependencias.
+
+Incluye:
+- Página de producto responsive.
+- Animaciones y demostración visual interactiva 4D.
+- Galería con cuatro vistas del producto y ampliación.
+- Formulario en ventana modal con validación.
+- Precio de 37,99 € por unidad.
+- Envío estándar gratuito y opción prioritaria de 1,99 €.
+- Pago contra reembolso.
+- WhatsApp con el mensaje del pedido preparado; el cliente debe pulsar «Enviar».
+- Páginas de envíos, devoluciones, garantía, condiciones, privacidad y contacto.
+
+IMPORTANTE:
+Lee PENDIENTES_ANTES_DE_PUBLICAR.txt. El proyecto puede visualizarse y probarse, pero faltan datos reales del vendedor y confirmaciones fiscales/logísticas antes de aceptar pedidos.
+El número WhatsApp configurado se mantiene como +244 959 357 327 (Angola). No se ha inventado un número español.
+
+Precio:
+- 1 unidad + envío estándar: 37,99 €
+- 1 unidad + envío prioritario: 39,98 €
+- 2 unidades + envío estándar: 75,98 €
+
+No cambies ni elimines archivos de la carpeta: las páginas legales y el formulario dependen de sus rutas relativas.

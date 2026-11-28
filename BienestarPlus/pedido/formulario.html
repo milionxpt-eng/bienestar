@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-ES" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="content-language" content="es-ES" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Formulario de pedido — Bienestar+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- ?v= debe coincidir con FORM_VERSION de src/lib/order.ts (evita versiones antiguas en caché) -->
+  <link rel="stylesheet" href="formulario.css?v=203" />
+</head>
+<body>
+  <main class="wrap">
+    <p class="flow-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span><strong>Tu pedido se confirma por WhatsApp.</strong> Al continuar se abrirá WhatsApp con el resumen ya escrito: <strong>nada se envía hasta que tú pulses «Enviar»</strong>.</span>
+    </p>
+
+    <form id="order-form" novalidate>
+      <fieldset>
+        <legend>Datos personales</legend>
+        <div class="grid">
+          <div class="field" data-field="nombre">
+            <label for="nombre">Nombre y apellidos <span class="req">*</span></label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Lucía García López" />
+            <p class="err" id="err-nombre" role="alert"></p>
+          </div>
+          <div class="field" data-field="telefono">
+            <label for="telefono">Número de WhatsApp <span class="req">*</span><span class="sr-only"> (España, prefijo +34)</span></label>
+            <div class="phone-group" id="phone-group">
+              <span class="phone-prefix" aria-hidden="true" title="España (+34)">
+                <svg viewBox="0 0 30 20" width="21" height="14" focusable="false"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>
+                +34
+              </span>
+              <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="612 345 678" aria-describedby="hint-telefono err-telefono" />
+              <span class="phone-ok" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <p class="hint" id="hint-telefono">Usaremos este número para confirmar tu pedido y coordinar la entrega. Asegúrate de que tiene WhatsApp.</p>
+            <p class="err" id="err-telefono" role="alert"></p>
+          </div>
+          <div class="field" data-field="provincia">
+            <label for="provincia">Provincia <span class="req">*</span></label>
+            <select id="provincia" name="provincia" autocomplete="address-level1">
+              <option value="">Selecciona tu provincia…</option>
+            </select>
+            <p class="err" id="err-provincia" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dirección de entrega</legend>
+        <div class="grid">
+          <div class="field" data-field="direccion">
+            <label for="direccion">Dirección completa <span class="req">*</span></label>
+            <input id="direccion" name="direccion" type="text" autocomplete="address-line1" placeholder="Calle, número, bloque, escalera…" />
+            <p class="err" id="err-direccion" role="alert"></p>
+          </div>
+          <div class="field" data-field="piso">
+            <label for="piso">Piso / Puerta <span class="opt">(opcional)</span></label>
+            <input id="piso" name="piso" type="text" autocomplete="address-line2" placeholder="Ej.: 3.º B" />
+            <p class="err" id="err-piso" role="alert"></p>
+          </div>
+          <div class="grid cols-cp">
+            <div class="field" data-field="codigoPostal">
+              <label for="codigoPostal">Código postal <span class="req">*</span></label>
+              <input id="codigoPostal" name="codigoPostal" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="28001" />
+              <p class="err" id="err-codigoPostal" role="alert"></p>
+            </div>
+            <div class="field" data-field="ciudad">
+              <label for="ciudad">Ciudad / Municipio <span class="req">*</span></label>
+              <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ej.: Madrid" />
+              <p class="err" id="err-ciudad" role="alert"></p>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cantidad</legend>
+        <div class="qty-row">
+          <div class="qty-info">
+            <p class="qty-name" id="qty-product">Masajeador Cervical Efecto Manos Reales</p>
+            <p class="qty-unit"><span id="unit-price">37,99 €</span> / unidad · máximo 5</p>
+          </div>
+          <div class="stepper" role="group" aria-label="Cantidad de unidades">
+            <button type="button" id="qty-minus" aria-label="Quitar una unidad">−</button>
+            <output id="qty-value" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="Añadir una unidad">+</button>
+          </div>
+        </div>
+        <p class="err" id="err-cantidad" role="alert" style="margin-top:6px"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tipo de entrega</legend>
+        <div class="delivery-field" data-field="entrega">
+          <div class="delivery" role="radiogroup" aria-label="Tipo de entrega">
+            <label class="delivery-opt is-selected">
+              <input type="radio" name="entrega" value="gratuita" id="entrega-gratuita" checked />
+              <span class="delivery-radio" aria-hidden="true"></span>
+              <span class="delivery-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+              </span>
+              <span class="delivery-text">
+                <span class="delivery-title">Entrega gratuita</span>
+                <span class="delivery-sub">Envío estándar sin coste adicional</span>
+              </span>
+              <span class="delivery-price free">Gratis</span>
+            </label>
+
+            <label class="delivery-opt">
+              <input type="radio" name="entrega" value="prioritaria" id="entrega-prioritaria" />
+              <!-- Borda tracejada animada, só neste cartão -->
+              <svg class="delivery-border" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+                <rect class="delivery-border__path" x="1.5" y="1.5" rx="13.5" fill="none" />
+              </svg>
+              <span class="delivery-radio" aria-hidden="true"></span>
+              <span class="delivery-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M8 2 6 4M16 2l2 2"/></svg>
+              </span>
+              <span class="delivery-text">
+                <span class="delivery-title">Entrega prioritaria</span>
+                <span class="delivery-sub">Preparamos y enviamos tu pedido con prioridad</span>
+              </span>
+              <span class="delivery-price" id="priority-price">+1,99 €</span>
+            </label>
+          </div>
+          <p class="err" id="err-entrega" role="alert"></p>
+        </div>
+
+        <div class="summary" aria-live="polite">
+          <div class="row"><span>Precio unitario</span><span id="sum-unit">37,99 €</span></div>
+          <div class="row"><span>Cantidad</span><span id="sum-qty">1</span></div>
+          <div class="row"><span id="sum-ship-label">Entrega gratuita</span><span id="sum-ship" class="free">Gratis</span></div>
+          <div class="row total"><span>Total</span><span id="sum-total">37,99 €</span></div>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="submit" id="submit-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span id="submit-label">Continuar por WhatsApp</span>
+      </button>
+      <a id="wa-fallback" class="wa-fallback" href="#" target="_blank" rel="noopener" hidden>WhatsApp no se ha abierto automáticamente. Pulsa aquí para continuar.</a>
+      <p class="legal-note">
+        Se abrirá WhatsApp con el mensaje preparado. Revisa los datos y pulsa «Enviar».<br />
+        Pagas al recibir el pedido: no se realiza ningún cargo desde la web.
+        <a href="../legal/condiciones.html" target="_blank" rel="noopener">Condiciones de venta</a> ·
+        <a href="../legal/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+      </p>
+    </form>
+  </main>
+  <script src="formulario.js?v=203"></script>
+</body>
+</html>

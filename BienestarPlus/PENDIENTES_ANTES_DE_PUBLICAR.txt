@@ -1,0 +1,50 @@
+BIENESTAR+ — DATOS PENDIENTES ANTES DE PUBLICAR
+
+El proyecto técnico está preparado para abrirse en Chrome y probar el flujo de pedido.
+No debe ponerse a la venta todavía hasta completar y verificar los datos siguientes.
+
+1. IDENTIDAD DEL VENDEDOR
+- Nombre y apellidos o razón social:
+- País donde está establecido el vendedor:
+- Dirección postal completa:
+- NIF/NIE/NIF-IVA u otro identificador fiscal aplicable:
+- Correo electrónico de atención al cliente:
+- Teléfono de contacto definitivo:
+- Si procede, datos del registro mercantil o registro equivalente.
+
+2. WHATSAPP
+- El proyecto conserva el número facilitado anteriormente: +244 959 357 327.
+- Es un número de Angola (+244), no de España. Confirmar que seguirá siendo el canal de atención al cliente para compradores en España o facilitar un número español.
+- No se ha sustituido por un número inventado.
+
+3. IMPUESTOS Y PRECIO
+- Confirmar si el precio de 37,99 € incluye los impuestos aplicables.
+- Confirmar la situación fiscal del vendedor para vender a consumidores en España.
+- Confirmar si existe algún coste adicional de contra reembolso. El formulario actualmente no añade ninguno.
+
+4. LOGÍSTICA
+- Confirmar con Dropea el coste real de envío estándar y prioritario.
+- Confirmar que el envío estándar puede anunciarse como gratuito y que el suplemento de prioridad es exactamente 1,99 €.
+- Confirmar el plazo orientativo de 24–48 horas laborables; el texto de la tienda ya lo presenta como estimación, no como garantía.
+- Confirmar la cobertura: Península y Baleares; excluye Canarias, Ceuta y Melilla.
+
+5. PRODUCTO
+- Confirmar que la caja incluye exactamente el masajeador, la correa y el cable USB-C.
+- Confirmar el peso y las dimensiones publicados con la ficha vigente del proveedor.
+- Confirmar que el manual de uso y las advertencias de seguridad coinciden con el modelo enviado.
+
+6. PRIVACIDAD Y PUBLICIDAD
+- Revisar el texto de privacidad y las transferencias de datos al usar WhatsApp y Google Fonts.
+- No hay píxel de Meta ni analítica configurados en esta versión.
+- Si se añaden cookies no esenciales, píxeles o analítica, habrá que implementar el mecanismo de consentimiento correspondiente y actualizar la política.
+
+7. PRUEBAS ANTES DE LANZAR
+- Probar un pedido con datos de ejemplo y comprobar el total.
+- Probar envío gratuito: 1 unidad = 37,99 €.
+- Probar envío prioritario: 1 unidad = 39,98 €.
+- Probar 2 unidades: 75,98 € con envío gratuito.
+- Comprobar el número de WhatsApp y que el mensaje solo se envía cuando el cliente pulsa «Enviar».
+- Probar un código postal de Canarias, Ceuta y Melilla y confirmar que el formulario los bloquea.
+
+NOTA:
+Los textos legales incluidos son una base informativa y deben revisarse según la identidad, el país de establecimiento y la situación fiscal real del vendedor. No sustituyen el asesoramiento jurídico o fiscal.
