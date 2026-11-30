@@ -21,3 +21,17 @@
 @media(max-width:600px){.gallery-layout{grid-template-columns:1fr;gap:10px}.gallery-main{aspect-ratio:1/1}.gallery-thumbs{grid-template-columns:repeat(4,1fr);gap:7px}.gallery-thumb{border-radius:12px}.gallery-thumb span{font-size:7px;padding:5px 2px}.gallery-caption{font-size:8px;left:9px;right:9px;bottom:9px}.gallery-caption span,.gallery-caption b{padding:7px 9px}.gallery-arrow{width:34px;height:34px}.gallery-zoom{width:34px;height:34px}}
 /* Porcentajes precalculados para compatibilidad con navegadores antiguos */
 .region-crop>img{width:var(--crop-width)!important;height:var(--crop-height)!important;left:var(--crop-left)!important;top:var(--crop-top)!important}
+
+
+/* Consentimiento de cookies publicitarias */
+.cookie-consent{position:fixed;z-index:200;left:18px;right:18px;bottom:18px;max-width:760px;margin:auto;padding:19px 20px;background:#fff;border:1px solid #e9e1d0;border-radius:18px;box-shadow:0 18px 55px #062e2030;display:flex;align-items:center;gap:22px;color:#183c30}
+.cookie-consent[hidden]{display:none}
+.cookie-consent__copy{flex:1}
+.cookie-consent__copy strong{font-size:13px;font-weight:900}
+.cookie-consent__copy p{font-size:11px;line-height:1.6;color:#66776e;margin:6px 0 0}
+.cookie-consent__copy a{color:#16865b;text-decoration:underline;font-weight:800}
+.cookie-consent__actions{display:flex;gap:8px;flex-shrink:0}
+.cookie-btn{border-radius:30px;padding:11px 15px;font-size:10px;font-weight:900;border:1px solid #d8dfd8}
+.cookie-btn--reject{background:#fff;color:#183c30}
+.cookie-btn--accept{background:#16865b;color:#fff;border-color:#16865b}
+@media(max-width:600px){.cookie-consent{left:10px;right:10px;bottom:10px;padding:15px;display:block}.cookie-consent__actions{margin-top:12px}.cookie-btn{flex:1}}
