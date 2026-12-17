@@ -1,56 +1,83 @@
-const menu=document.querySelector('.menu');menu.addEventListener('click',()=>document.querySelector('.topbar').classList.toggle('open'));document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.topbar').classList.remove('open')));document.getElementById('year').textContent=new Date().getFullYear();
+const menu=document.querySelector('.menu');
+menu.addEventListener('click',()=>document.querySelector('.topbar').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.topbar').classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const translations={
+pt:{navHouse:'A casa',navExperience:'Experiência',navReviews:'Avaliações',navBook:'Reservar',eyebrow:'A SUA ESTADIA, COM MAIS PRIVACIDADE',heroTitle:'Uma casa inteira.<br><em>O seu espaço.</em>',heroText:'Conforto, tranquilidade e liberdade para aproveitar a sua estadia em Angola — com uma casa só para si.',heroCta:'Consultar disponibilidade',heroLink:'Conhecer a casa ↓',perDay:'por diária · 24 horas',imageLabel:'01 / CASA COMPLETA',imageCaption:'O conforto de se sentir em casa.',houseKicker:'A CASA',houseTitle:'Não é apenas um quarto.<br><em>É a casa toda.</em>',houseLead:'Ao reservar connosco, fica com acesso à casa inteira. Mais espaço, privacidade e liberdade para viver a sua estadia ao seu ritmo.',houseSub:'Ideal para quem valoriza conforto e um espaço acolhedor durante a sua passagem.',bedrooms:'2 quartos',bedroomsText:'Espaço para descansar com tranquilidade.',living:'Sala de estar',livingText:'Um ambiente para relaxar e conviver.',dining:'Sala de jantar',diningText:'Um espaço dedicado às suas refeições.',bathroom:'Casa de banho',bathroomText:'Comodidade e funcionalidade durante a estadia.',photoLabel:'CONFORTO EM CADA DETALHE',photoTitle:'O seu tempo.<br>O seu espaço.',amenityKicker:'MAIS COMODIDADE',amenityTitle:'Tudo preparado<br><em>para a sua estadia.</em>',amenityIntro:'A casa está equipada e dispõe de Wi-Fi para que possa manter-se ligado durante a sua visita.',equipped:'Casa equipada',equippedText:'Um espaço preparado para receber a sua estadia.',wifiText:'Conectividade durante a sua permanência.',transport:'Serviço de transporte',transportText:'Serviço de Uber disponível mediante taxa adicional, calculada de acordo com a distância.',priceLabel:'UMA CASA INTEIRA À SUA DISPOSIÇÃO',priceTitle:'Simples, confortável e privado.',bookNow:'Fazer uma reserva ↗',reviewKicker:'VOZES DE TODO O MUNDO',reviewTitle:'Experiências que <em>inspiram.</em>',reviewIntro:'Comentários demonstrativos em diferentes idiomas. Serão substituídos por avaliações reais de hóspedes.',demoNote:'As mensagens apresentadas nesta secção são exemplos ilustrativos, não testemunhos verificados.',bookingKicker:'RESERVAS',bookingTitle:'A sua próxima estadia começa <em>aqui.</em>',bookingIntro:'Envie os seus dados e a nossa equipa entrará em contacto para confirmar a disponibilidade e os detalhes da reserva.',bookingTransport:'O serviço de Uber, quando solicitado, tem custo adicional conforme a distância.',nameLabel:'Nome completo',namePlaceholder:'O seu nome',phoneLabel:'Contacto WhatsApp',phonePlaceholder:'+244 ...',dateLabel:'Escolha a entrada e a saída',datePrompt:'Selecione a data de entrada e depois a data de saída.',guestsLabel:'Número de hóspedes',guestsPlaceholder:'Quantas pessoas?',transportLabel:'Vai precisar de transporte?',no:'Não',yesTransport:'Sim, gostaria de saber o valor',messageLabel:'Mensagem (opcional)',messagePlaceholder:'Alguma informação adicional?',submit:'Enviar pedido de reserva',formHint:'O pedido será enviado pelo WhatsApp. A reserva só fica confirmada depois de a nossa equipa verificar a disponibilidade e responder.',footerText:'Uma casa inteira para a sua estadia.',rights:'Todos os direitos reservados.',weekdays:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],months:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],nights:n=>n===1?'1 diária':n+' diárias',dateRange:(a,b)=>'Entrada: '+a+' · Saída: '+b,chooseOut:'Entrada selecionada. Agora escolha a data de saída.',chooseBoth:'Selecione a data de entrada e depois a data de saída.',invalidDates:'A data de saída deve ser posterior à entrada.',notSelected:'Selecione as datas de entrada e saída antes de enviar.',total:n=>n.toLocaleString('pt-PT')+' Kz',whatsappTitle:'Pedido de reserva - DIMA’S NZO TRANS',checkin:'Entrada',checkout:'Saída',guests:'Hóspedes',transportMsg:'Transporte',message:'Mensagem',dailyRate:'Preço por diária',totalLabel:'Total',notProvided:'Não indicada',noMessage:'Sem mensagem',success:'O WhatsApp será aberto para enviar o seu pedido. A reserva só estará confirmada após resposta da equipa.'},
+en:{navHouse:'The house',navExperience:'Experience',navReviews:'Reviews',navBook:'Book',eyebrow:'YOUR STAY, WITH MORE PRIVACY',heroTitle:'An entire house.<br><em>Your own space.</em>',heroText:'Comfort, peace and freedom to enjoy your stay in Angola — with a house all to yourself.',heroCta:'Check availability',heroLink:'Discover the house ↓',perDay:'per night · 24 hours',imageLabel:'01 / ENTIRE HOUSE',imageCaption:'The comfort of feeling at home.',houseKicker:'THE HOUSE',houseTitle:'More than a room.<br><em>The whole house.</em>',houseLead:'When you book with us, you have access to the entire house. More space, privacy and freedom to enjoy your stay at your own pace.',houseSub:'Ideal for those who value comfort and a welcoming space during their visit.',bedrooms:'2 bedrooms',bedroomsText:'Space to rest in comfort.',living:'Living room',livingText:'A place to relax and spend time together.',dining:'Dining room',diningText:'A dedicated space for your meals.',bathroom:'Bathroom',bathroomText:'Convenience and functionality throughout your stay.',photoLabel:'COMFORT IN EVERY DETAIL',photoTitle:'Your time.<br>Your space.',amenityKicker:'EXTRA COMFORT',amenityTitle:'Everything ready<br><em>for your stay.</em>',amenityIntro:'The house is equipped and has Wi-Fi to help you stay connected during your visit.',equipped:'Equipped house',equippedText:'A space prepared for your stay.',wifiText:'Internet connectivity during your stay.',transport:'Transport service',transportText:'Uber service is available for an additional fee based on distance.',priceLabel:'AN ENTIRE HOUSE AT YOUR DISPOSAL',priceTitle:'Simple, comfortable and private.',bookNow:'Make a booking ↗',reviewKicker:'VOICES FROM AROUND THE WORLD',reviewTitle:'Experiences that <em>inspire.</em>',reviewIntro:'Sample comments in different languages. These will be replaced by genuine guest reviews.',demoNote:'The messages in this section are illustrative examples, not verified testimonials.',bookingKicker:'BOOKINGS',bookingTitle:'Your next stay starts <em>here.</em>',bookingIntro:'Send us your details and our team will contact you to confirm availability and booking details.',bookingTransport:'Uber service, if requested, costs extra depending on the distance.',nameLabel:'Full name',namePlaceholder:'Your name',phoneLabel:'WhatsApp number',phonePlaceholder:'+244 ...',dateLabel:'Choose check-in and check-out',datePrompt:'Select your check-in date, then your check-out date.',guestsLabel:'Number of guests',guestsPlaceholder:'How many people?',transportLabel:'Will you need transport?',no:'No',yesTransport:'Yes, I would like a quote',messageLabel:'Message (optional)',messagePlaceholder:'Any additional information?',submit:'Send booking request',formHint:'Your request will be sent via WhatsApp. Your booking is only confirmed after our team checks availability and replies.',footerText:'An entire house for your stay.',rights:'All rights reserved.',weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],nights:n=>n===1?'1 night':n+' nights',dateRange:(a,b)=>'Check-in: '+a+' · Check-out: '+b,chooseOut:'Check-in selected. Now choose your check-out date.',chooseBoth:'Select your check-in date, then your check-out date.',invalidDates:'Check-out must be later than check-in.',notSelected:'Please select check-in and check-out dates before sending.',total:n=>n.toLocaleString('en-US')+' Kz',whatsappTitle:'Booking request - DIMA’S NZO TRANS',checkin:'Check-in',checkout:'Check-out',guests:'Guests',transportMsg:'Transport',message:'Message',dailyRate:'Price per night',totalLabel:'Total',notProvided:'Not provided',noMessage:'No message',success:'WhatsApp will open so you can send your request. Your booking will only be confirmed after the team replies.'},
+fr:{navHouse:'La maison',navExperience:'Expérience',navReviews:'Avis',navBook:'Réserver',eyebrow:'VOTRE SÉJOUR EN TOUTE INTIMITÉ',heroTitle:'Une maison entière.<br><em>Votre espace.</em>',heroText:'Confort, tranquillité et liberté pour profiter de votre séjour en Angola — avec une maison rien que pour vous.',heroCta:'Vérifier les disponibilités',heroLink:'Découvrir la maison ↓',perDay:'par nuit · 24 heures',imageLabel:'01 / MAISON ENTIÈRE',imageCaption:'Le confort de se sentir chez soi.',houseKicker:'LA MAISON',houseTitle:'Plus qu’une chambre.<br><em toute>La maison entière.</em>',houseLead:'En réservant chez nous, vous disposez de toute la maison. Plus d’espace, d’intimité et de liberté pour profiter de votre séjour à votre rythme.',houseSub:'Idéal pour ceux qui recherchent le confort et un espace accueillant.',bedrooms:'2 chambres',bedroomsText:'Un espace pour se reposer tranquillement.',living:'Salon',livingText:'Un espace pour se détendre et partager des moments.',dining:'Salle à manger',diningText:'Un espace dédié à vos repas.',bathroom:'Salle de bain',bathroomText:'Confort et fonctionnalité pendant votre séjour.',photoLabel:'LE CONFORT DANS CHAQUE DÉTAIL',photoTitle:'Votre temps.<br>Votre espace.',amenityKicker:'PLUS DE CONFORT',amenityTitle:'Tout est prêt<br><em>pour votre séjour.</em>',amenityIntro:'La maison est équipée et dispose du Wi-Fi pour rester connecté pendant votre visite.',equipped:'Maison équipée',equippedText:'Un espace préparé pour votre séjour.',wifiText:'Connexion Internet pendant votre séjour.',transport:'Service de transport',transportText:'Un service Uber est disponible moyennant un supplément selon la distance.',priceLabel:'UNE MAISON ENTIÈRE À VOTRE DISPOSITION',priceTitle:'Simple, confortable et privé.',bookNow:'Faire une réservation ↗',reviewKicker:'DES VOIX DU MONDE ENTIER',reviewTitle:'Des expériences qui <em>inspirent.</em>',reviewIntro:'Commentaires illustratifs en plusieurs langues. Ils seront remplacés par de vrais avis de clients.',demoNote:'Les messages de cette section sont des exemples illustratifs et non des témoignages vérifiés.',bookingKicker:'RÉSERVATIONS',bookingTitle:'Votre prochain séjour commence <em>ici.</em>',bookingIntro:'Envoyez vos coordonnées et notre équipe vous contactera pour confirmer les disponibilités et les détails.',bookingTransport:'Le service Uber, si demandé, entraîne un supplément selon la distance.',nameLabel:'Nom complet',namePlaceholder:'Votre nom',phoneLabel:'Numéro WhatsApp',phonePlaceholder:'+244 ...',dateLabel:'Choisissez l’arrivée et le départ',datePrompt:'Sélectionnez la date d’arrivée, puis la date de départ.',guestsLabel:'Nombre de voyageurs',guestsPlaceholder:'Combien de personnes ?',transportLabel:'Avez-vous besoin de transport ?',no:'Non',yesTransport:'Oui, je souhaite connaître le tarif',messageLabel:'Message (facultatif)',messagePlaceholder:'Une information complémentaire ?',submit:'Envoyer la demande',formHint:'Votre demande sera envoyée par WhatsApp. La réservation sera confirmée uniquement après vérification des disponibilités et réponse de notre équipe.',footerText:'Une maison entière pour votre séjour.',rights:'Tous droits réservés.',weekdays:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],months:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],nights:n=>n===1?'1 nuit':n+' nuits',dateRange:(a,b)=>'Arrivée : '+a+' · Départ : '+b,chooseOut:'Date d’arrivée choisie. Sélectionnez maintenant le départ.',chooseBoth:'Sélectionnez la date d’arrivée, puis celle du départ.',invalidDates:'Le départ doit être postérieur à l’arrivée.',notSelected:'Veuillez sélectionner les dates d’arrivée et de départ.',total:n=>n.toLocaleString('fr-FR')+' Kz',whatsappTitle:'Demande de réservation - DIMA’S NZO TRANS',checkin:'Arrivée',checkout:'Départ',guests:'Voyageurs',transportMsg:'Transport',message:'Message',dailyRate:'Prix par nuit',totalLabel:'Total',notProvided:'Non indiqué',noMessage:'Aucun message',success:'WhatsApp va s’ouvrir pour envoyer votre demande. La réservation sera confirmée après la réponse de notre équipe.'}
+};
+let language=localStorage.getItem('dimas-language')||'pt';
+function t(k){return translations[language][k]??translations.pt[k]??k}
+function applyLanguage(lang){language=translations[lang]?lang:'pt';localStorage.setItem('dimas-language',language);document.documentElement.lang=language;document.querySelectorAll('[data-i18n]').forEach(el=>{const value=t(el.dataset.i18n);if(typeof value==='string')el.innerHTML=value});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));renderCalendar();updateStaySummary()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
+
 const reviews=[
-['🇵🇹','Portugal','PT','A casa era muito acolhedora e tivemos todo o espaço só para nós. Uma estadia tranquila.'],
-['🇵🇹','Portugal','PT','Gostámos muito da privacidade e da organização da casa. Foi uma experiência agradável.'],
-['🇵🇹','Portugal','PT','Espaço confortável para descansar depois de um dia cheio. Voltaria a considerar.'],
-['🇵🇹','Portugal','PT','A casa inteira fez toda a diferença. Sentimo-nos à vontade durante a estadia.'],
-['🇵🇹','Portugal','PT','Boa opção para quem procura espaço e sossego. A experiência foi bastante positiva.'],
-['🇵🇹','Portugal','PT','Gostei de ter sala de estar e de jantar. O Wi-Fi também foi uma mais-valia.'],
-['🇵🇹','Portugal','PT','Uma estadia simples e confortável. O espaço corresponde ao que procurávamos.'],
-['🇵🇹','Portugal','PT','A privacidade de ter a casa toda é excelente. Tivemos uma boa experiência.'],
-['🇵🇹','Portugal','PT','Ambiente acolhedor e espaço suficiente para a nossa estadia.'],
-['🇵🇹','Portugal','PT','Foi bom encontrar uma casa equipada e com espaço para estar em família.'],
-['🇦🇴','Angola','AO','A casa é mesmo acolhedora. Gostei de ter o espaço todo para a família.'],
-['🇦🇴','Angola','AO','Boa opção para descansar com tranquilidade. O Wi-Fi ajudou bastante.'],
-['🇦🇴','Angola','AO','Gostei da sala e dos quartos. Tivemos conforto e privacidade durante a estadia.'],
-['🇦🇴','Angola','AO','Uma casa espaçosa e equipada. Foi uma experiência muito agradável.'],
-['🇦🇴','Angola','AO','O facto de ser a casa inteira dá outra liberdade. Recomendo conhecer.'],
-['🇦🇴','Angola','AO','Passámos bons momentos em família. O espaço correspondeu às nossas expectativas.'],
-['🇦🇴','Angola','AO','Gostei da tranquilidade e de poder organizar a estadia ao nosso ritmo.'],
-['🇦🇴','Angola','AO','A casa tem o essencial para uma estadia confortável. Voltaria.'],
-['🇦🇴','Angola','AO','Boa experiência, sobretudo pela privacidade e pelo espaço disponível.'],
-['🇦🇴','Angola','AO','Sentimo-nos em casa. A sala de jantar foi muito útil para todos nós.'],
-['🇫🇷','France','FR','La maison entière offre beaucoup d’intimité. Nous avons passé un séjour très agréable.'],
-['🇫🇷','France','FR','Un espace accueillant et confortable. Le Wi-Fi était pratique pendant notre séjour.'],
-['🇫🇷','France','FR','Nous avons apprécié d’avoir toute la maison à notre disposition. Très bonne expérience.'],
-['🇫🇷','France','FR','Les pièces sont agréables et l’espace permet de se détendre tranquillement.'],
-['🇫🇷','France','FR','Un séjour reposant dans une maison équipée. Nous avons beaucoup apprécié la tranquillité.'],
-['🇫🇷','France','FR','La salle de séjour et la salle à manger rendent la maison très pratique.'],
-['🇫🇷','France','FR','Une bonne adresse pour ceux qui recherchent de l’espace et de la discrétion.'],
-['🇫🇷','France','FR','Nous nous sommes sentis à l’aise durant tout le séjour.'],
-['🇫🇷','France','FR','Maison confortable, avec une belle sensation de liberté et d’intimité.'],
-['🇫🇷','France','FR','Une expérience agréable. Avoir la maison entière était un vrai avantage.'],
-['🇨🇩','RDC','CD','La maison est agréable et nous avons apprécié d’avoir tout l’espace pour nous.'],
-['🇨🇩','RDC','CD','Un séjour paisible. Le Wi-Fi et les pièces bien équipées étaient très utiles.'],
-['🇨🇩','RDC','CD','Nous avons aimé le confort et la tranquillité de cette maison.'],
-['🇨🇩','RDC','CD','Avoir toute la maison à disposition nous a donné beaucoup de liberté.'],
-['🇨🇩','RDC','CD','Un endroit accueillant pour passer quelques jours en toute intimité.'],
-['🇨🇩','RDC','CD','Les deux chambres et les espaces communs étaient pratiques pour notre séjour.'],
-['🇨🇩','RDC','CD','Nous avons passé un bon moment dans cette maison équipée.'],
-['🇨🇩','RDC','CD','Une expérience simple et confortable. Nous avons apprécié l’espace.'],
-['🇨🇩','RDC','CD','La maison offre un cadre agréable pour se reposer après les activités de la journée.'],
-['🇨🇩','RDC','CD','Très pratique d’avoir le salon et la salle à manger à disposition.'],
-['🇲🇿','Moçambique','MZ','A casa é confortável e ter o espaço inteiro foi muito bom para nós.'],
-['🇲🇿','Moçambique','MZ','Gostámos da tranquilidade e da liberdade de usar toda a casa.'],
-['🇲🇿','Moçambique','MZ','Uma estadia agradável, com espaço para descansar e conviver.'],
-['🇲🇿','Moçambique','MZ','O Wi-Fi foi útil e a casa tinha o que precisávamos para a estadia.'],
-['🇲🇿','Moçambique','MZ','Sentimo-nos bem acolhidos num espaço confortável e privado.'],
-['🇲🇿','Moçambique','MZ','A sala de estar e a sala de jantar tornaram a estadia mais prática.'],
-['🇲🇿','Moçambique','MZ','Boa experiência para quem prefere ficar numa casa inteira.'],
-['🇲🇿','Moçambique','MZ','Gostei do ambiente e da privacidade. Foi uma estadia tranquila.'],
-['🇲🇿','Moçambique','MZ','A casa é espaçosa e equipada. Tivemos bons momentos durante a visita.'],
-['🇲🇿','Moçambique','MZ','Uma opção acolhedora para descansar e aproveitar a estadia com calma.']
+['🇵🇹','Portugal','A casa era muito acolhedora e tivemos todo o espaço só para nós. Uma estadia tranquila.'],
+['🇵🇹','Portugal','Gostámos muito da privacidade e da organização da casa. Foi uma experiência agradável.'],
+['🇵🇹','Portugal','Espaço confortável para descansar depois de um dia cheio. Voltaria a considerar.'],
+['🇦🇴','Angola','A casa é mesmo acolhedora. Gostei de ter o espaço todo para a família.'],
+['🇦🇴','Angola','Boa opção para descansar com tranquilidade. O Wi-Fi ajudou bastante.'],
+['🇫🇷','France','La maison entière offre beaucoup d’intimité. Nous avons passé un séjour très agréable.'],
+['🇫🇷','France','Un espace accueillant et confortable. Le Wi-Fi était pratique pendant notre séjour.'],
+['🇨🇩','RDC','La maison est agréable et nous avons apprécié d’avoir tout l’espace pour nous.'],
+['🇲🇿','Moçambique','A casa é confortável e ter o espaço inteiro foi muito bom para nós.']
 ];
-function card(r){return '<article class="review-card"><div class="review-meta"><span class="review-country"><span class="flag">'+r[0]+'</span>'+r[1]+'</span><span class="stars">★★★★★</span></div><blockquote>“'+r[3]+'”</blockquote></article>'}
-const left=reviews.filter((_,i)=>i%2===0),right=reviews.filter((_,i)=>i%2===1);document.getElementById('reviews-left').innerHTML=left.map(card).join('')+left.map(card).join('');document.getElementById('reviews-right').innerHTML=right.map(card).join('')+right.map(card).join('');
-document.getElementById('booking-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const details=['Pedido de reserva - DIMA’S NZO TRANS','Nome: '+f.get('name'),'WhatsApp: '+f.get('phone'),'Data de entrada: '+f.get('date'),'Hora prevista: '+(f.get('time')||'Não indicada'),'Hóspedes: '+f.get('guests'),'Transporte: '+f.get('transport'),'Mensagem: '+(f.get('message')||'Sem mensagem'),'Diária: 50.000 Kz / 24 horas'].join('\n');alert('O formulário está pronto. Para ativar o envio automático, falta configurar o número oficial de WhatsApp da empresa.\n\nDados do pedido:\n'+details);});
+function card(r){return '<article class="review-card"><div class="review-meta"><span class="review-country"><span class="flag">'+r[0]+'</span>'+r[1]+'</span><span class="stars">★★★★★</span></div><blockquote>“'+r[2]+'”</blockquote></article>'}
+const left=reviews.filter((_,i)=>i%2===0),right=reviews.filter((_,i)=>i%2===1);
+document.getElementById('reviews-left').innerHTML=left.map(card).join('')+left.map(card).join('');
+document.getElementById('reviews-right').innerHTML=right.map(card).join('')+right.map(card).join('');
+
+const RATE=50000, today=new Date();today.setHours(0,0,0,0);
+let viewMonth=new Date(today.getFullYear(),today.getMonth(),1),checkin=null,checkout=null;
+const monthEl=document.getElementById('calendar-month'),daysEl=document.getElementById('calendar-days');
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function fmt(d){return new Intl.DateTimeFormat(language==='pt'?'pt-PT':language==='fr'?'fr-FR':'en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(d)}
+function renderCalendar(){
+ const y=viewMonth.getFullYear(),m=viewMonth.getMonth();monthEl.textContent=t('months')[m]+' '+y;
+ document.getElementById('calendar-weekdays').innerHTML=t('weekdays').map(x=>'<span>'+x+'</span>').join('');
+ daysEl.innerHTML='';
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,totalDays=new Date(y,m+1,0).getDate();
+ for(let i=0;i<offset;i++){const blank=document.createElement('span');daysEl.appendChild(blank)}
+ for(let day=1;day<=totalDays;day++){
+  const d=new Date(y,m,day),key=dateKey(d),b=document.createElement('button');b.type='button';b.textContent=day;
+  if(d<today)b.disabled=true;
+  if(dateKey(today)===key)b.classList.add('today');
+  if(checkin&&key===dateKey(checkin))b.classList.add('selected','range-start');
+  if(checkout&&key===dateKey(checkout))b.classList.add('selected','range-end');
+  if(checkin&&checkout&&d>checkin&&d<checkout)b.classList.add('in-range');
+  b.addEventListener('click',()=>selectDate(d));daysEl.appendChild(b);
+ }
+ document.getElementById('prev-month').disabled=(y===today.getFullYear()&&m===today.getMonth());
+}
+function selectDate(d){
+ if(!checkin||checkout||d<=checkin){checkin=d;checkout=null}
+ else{checkout=d}
+ document.getElementById('checkin').value=checkin?dateKey(checkin):'';
+ document.getElementById('checkout').value=checkout?dateKey(checkout):'';
+ renderCalendar();updateStaySummary();
+}
+function updateStaySummary(){
+ const summary=document.getElementById('date-summary'),nightsEl=document.getElementById('nights-label'),priceEl=document.getElementById('total-price');
+ let nights=0;if(checkin&&checkout)nights=Math.round((checkout-checkin)/86400000);
+ if(checkin&&checkout)summary.textContent=t('dateRange')(fmt(checkin),fmt(checkout));
+ else if(checkin)summary.textContent=t('chooseOut');
+ else summary.textContent=t('chooseBoth');
+ nightsEl.textContent=t('nights')(nights);priceEl.textContent=t('total')(nights*RATE);
+ document.getElementById('nights').value=nights||'';document.getElementById('total').value=nights*RATE||'';
+}
+document.getElementById('prev-month').addEventListener('click',()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()-1,1);renderCalendar()});
+document.getElementById('next-month').addEventListener('click',()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+1,1);renderCalendar()});
+
+document.getElementById('booking-form').addEventListener('submit',e=>{
+ e.preventDefault();const form=e.currentTarget;
+ if(!checkin||!checkout){alert(t('notSelected'));return}
+ const f=new FormData(form),nights=Math.round((checkout-checkin)/86400000),total=nights*RATE;
+ const lines=[t('whatsappTitle'),'Nome: '+f.get('name'),'WhatsApp: '+f.get('phone'),t('checkin')+': '+dateKey(checkin),t('checkout')+': '+dateKey(checkout),t('nights')(nights),t('guests')+': '+f.get('guests'),t('transportMsg')+': '+f.get('transport'),t('dailyRate')+': 50.000 Kz',t('totalLabel')+': '+total.toLocaleString('pt-PT')+' Kz',t('message')+': '+(f.get('message')||t('noMessage'))].join('\n');
+ const url='https://wa.me/244923687885?text='+encodeURIComponent(lines);
+ window.open(url,'_blank','noopener');
+ alert(t('success'));
+});
+applyLanguage(language);
